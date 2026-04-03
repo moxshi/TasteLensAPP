@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Learning Companion</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主内容</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">🍜</span>
+      <div>
+        <h1 class="brand-title">Food Learning Companion</h1>
+        <p class="brand-sub">学吃、记录、成长、遇见同好（原型）</p>
+      </div>
+    </div>
+    <button type="button" class="btn btn-ghost btn-small" id="btn-reset" title="清除本机全部数据">
+      重置数据
+    </button>
+  </header>
+
+  <nav class="nav-tabs" aria-label="主导航">
+    <a href="#/home" data-route>首页</a>
+    <a href="#/menu" data-route>菜单透镜</a>
+    <a href="#/taste" data-route>口味地图</a>
+    <a href="#/growth" data-route>成长推荐</a>
+    <a href="#/journal" data-route>反思日志</a>
+    <a href="#/match" data-route>意义匹配</a>
+  </nav>
+
+  <main id="app" class="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p>本地原型 · 数据仅存于本机 <code>localStorage</code></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

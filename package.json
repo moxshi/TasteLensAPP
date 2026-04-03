@@ -1,0 +1,9 @@
+{
+  "name": "food-learning-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Food Learning Companion MVP — static frontend + localStorage",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000"
+  }
+}
