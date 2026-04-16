@@ -16,6 +16,15 @@ const routes = {
   "/match": renderMatch,
 };
 
+const pageTitles = {
+  "/home": "Your Taste Profile",
+  "/menu": "Chat · Menu Lens",
+  "/taste": "Personal Taste",
+  "/growth": "For You",
+  "/journal": "Reflective Journal",
+  "/match": "Meaning Match",
+};
+
 function parseHash() {
   const h = (location.hash || "#/home").replace(/^#/, "") || "/home";
   const path = h.split("?")[0];
@@ -23,16 +32,22 @@ function parseHash() {
 }
 
 function setActiveNav(path) {
-  document.querySelectorAll(".nav-tabs a[data-route]").forEach((a) => {
+  document.querySelectorAll(".bottom-nav a[data-route]").forEach((a) => {
     const p = new URL(a.href).hash.replace(/^#/, "") || "/home";
     const normalized = p.startsWith("/") ? p : `/${p}`;
     a.classList.toggle("active", normalized === path);
   });
 }
 
+function setPageTitle(path) {
+  const el = document.getElementById("page-title");
+  if (el) el.textContent = pageTitles[path] || "TasteLens";
+}
+
 function render() {
   const path = parseHash();
   setActiveNav(path);
+  setPageTitle(path);
   const app = document.getElementById("app");
   const renderer = routes[path] || routes["/home"];
   app.innerHTML = "";
@@ -41,9 +56,9 @@ function render() {
 
 window.addEventListener("hashchange", render);
 document.getElementById("btn-reset")?.addEventListener("click", () => {
-  if (confirm("确定清除本机全部 Food Learning Companion 数据？")) {
+  if (confirm("Reset all local Food Learning Companion data?")) {
     clearAll();
-    toast("已重置本地数据");
+    toast("Data reset successfully");
     render();
   }
 });

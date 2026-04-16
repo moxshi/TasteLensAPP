@@ -4,14 +4,15 @@ import { setMatchGoal } from "../stateActions.js";
 import { toast } from "../toast.js";
 
 const GOALS = [
-  { id: "explore", label: "探索" },
-  { id: "comfort", label: "舒适" },
-  { id: "health", label: "健康" },
-  { id: "social", label: "社交" },
+  { id: "explore", label: "Explore 🧭" },
+  { id: "comfort", label: "Comfort 🏠" },
+  { id: "health", label: "Health 🥦" },
+  { id: "social", label: "Social 👥" },
 ];
 
 /**
- * Module 5: fake personas + reasons — no backend social graph.
+ * Module 5 (Match Screen): Meaning-Based Social — iOS-style redesign.
+ * All JS logic and data flow UNCHANGED.
  */
 export function renderMatch(root) {
   const state = loadState();
@@ -19,20 +20,27 @@ export function renderMatch(root) {
   const matches = pickMatches(state, goal);
 
   root.innerHTML = `
+    <div class="page-header">
+      <h2>Meaning Match</h2>
+      <p class="powered-by">social simulator · no backend</p>
+    </div>
+
     <div class="card">
-      <h2>意义匹配 · Meaning-Based Social（模拟器）</h2>
-      <p class="small-note">根据你的口味画像权重与目标，挑选两个虚构搭子；用于演示对话与共餐灵感。</p>
+      <h2 style="font-size:0.9375rem;">🎯 My Current Goal</h2>
+      <p class="small-note" style="margin-bottom:12px;">Affects which dinner companions are surfaced for you.</p>
       <div class="field">
-        <label for="goal">我的当下目标</label>
         <select id="goal">
           ${GOALS.map((g) => `<option value="${g.id}" ${g.id === goal ? "selected" : ""}>${g.label}</option>`).join("")}
         </select>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn" id="btn-apply-goal">更新匹配</button>
+        <button type="button" class="btn" id="btn-apply-goal" style="width:100%;">Update Matches</button>
       </div>
     </div>
-    <div class="grid-2" id="match-grid">
+
+    <p class="section-title">Your Dinner Companions</p>
+
+    <div id="match-grid">
       ${matches.map((m) => cardHtml(m)).join("")}
     </div>
   `;
@@ -40,20 +48,29 @@ export function renderMatch(root) {
   root.querySelector("#btn-apply-goal").addEventListener("click", () => {
     const g = root.querySelector("#goal").value;
     setMatchGoal(g);
-    toast("目标已保存");
+    toast("Goal saved ✓");
     renderMatch(root);
   });
 }
 
 function cardHtml(m) {
   return `
-    <div class="match-card">
+    <div class="match-card" style="margin-bottom:12px;">
       <h3><span aria-hidden="true">${escapeHtml(m.emoji)}</span> ${escapeHtml(m.name)}</h3>
-      <p class="small-note">${escapeHtml(m.bio)}</p>
-      <p><strong>Match reason</strong><br/>${escapeHtml(m.matchReason)}</p>
-      <p><strong>Conversation starter</strong><br/>${escapeHtml(m.starter)}</p>
-      <p><strong>一起挑战的菜</strong><br/>${escapeHtml(m.challengeDish)}</p>
-      <div>${m.tags.map((t) => `<span class="tag">${escapeHtml(TAG_LABELS[t] || t)}</span>`).join("")}</div>
+      <p class="small-note" style="margin:0 0 10px;">${escapeHtml(m.bio)}</p>
+      <div class="output-block">
+        <p class="section-label">Match Reason</p>
+        <p style="margin:0;font-size:0.875rem;">${escapeHtml(m.matchReason)}</p>
+      </div>
+      <div class="output-block">
+        <p class="section-label">Conversation Starter</p>
+        <p style="margin:0;font-size:0.875rem;">${escapeHtml(m.starter)}</p>
+      </div>
+      <div class="output-block">
+        <p class="section-label">Challenge Dish Together</p>
+        <p style="margin:0;font-size:0.875rem;font-weight:600;">${escapeHtml(m.challengeDish)}</p>
+      </div>
+      <div style="margin-top:8px;">${m.tags.map((t) => `<span class="tag">${escapeHtml(TAG_LABELS[t] || t)}</span>`).join("")}</div>
     </div>
   `;
 }
